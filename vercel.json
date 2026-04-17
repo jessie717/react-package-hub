@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/sync-downloads",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/sync-packages",
+      "schedule": "0 3 * * 0"
+    },
+    {
+      "path": "/api/cron/discover-new",
+      "schedule": "0 4 * * 0"
+    }
+  ]
+}
