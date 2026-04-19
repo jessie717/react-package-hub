@@ -25,6 +25,9 @@ export interface Category {
   description: string | null
   icon: string | null
   sort_order: number
+  github_stars: number | null
+  npm_downloads: number | null
+  is_official_maintained: boolean | null
 }
 
 export interface Stack {

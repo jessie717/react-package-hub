@@ -1,32 +1,21 @@
-import Link from 'next/link'
+import { CategoryExplorer } from '@/components/home/category-explorer'
 import supabase from '@/lib/supabase'
+import type { Category } from '@/types'
 
 export default async function HomePage() {
-  const { data: categories, error } = await supabase
-    .from('categories')
-    .select('*')
-    .order('sort_order')
+  const { data, error } = await supabase.from('categories').select('*').order('sort_order')
 
   if (error) {
-    return <div style={{ padding: '2rem' }}>连接失败: {error.message}</div>
+    return (
+      <main className='mx-auto flex min-h-screen w-full max-w-3xl items-center px-4 py-16 sm:px-6'>
+        <div className='w-full rounded-[calc(var(--radius)+0.25rem)] border border-border bg-card/90 p-8 shadow-[0_18px_50px_-32px_rgba(70,82,55,0.34)]'>
+          <p className='text-sm font-medium text-muted-foreground'>Failed to load homepage</p>
+          <h1 className='mt-3 text-3xl font-semibold text-balance'>Supabase connection is not available.</h1>
+          <p className='mt-3 leading-7 text-muted-foreground'>{error.message}</p>
+        </div>
+      </main>
+    )
   }
 
-  return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
-      <h1>ReactHub - 分类列表</h1>
-      <p>共 {categories.length} 个分类</p>
-
-      <ul style={{ marginTop: '1rem', lineHeight: '2' }}>
-        {categories.map((cat) => (
-          <li key={cat.id}>
-            <Link href={`/categories/${cat.slug}`}>
-              {cat.icon} {cat.name}
-            </Link>
-            {' — '}
-            <span style={{ color: '#666' }}>{cat.description}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
+  return <CategoryExplorer categories={(data ?? []) as Category[]} />
 }
